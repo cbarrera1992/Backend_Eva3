@@ -1,0 +1,195 @@
+openapi: 3.0.0
+info:
+  title: ProviMatch API
+  description: API para gestión de usuarios, perfiles laborales, empresas y postulaciones
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:4000
+
+paths:
+  /api/usuarios:
+    get:
+      summary: Listar usuarios
+      responses:
+        '200':
+          description: Lista de usuarios
+    post:
+      summary: Crear usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              correo: "nuevo@email.com"
+              password: "123456"
+              tipo: "empresa"
+      responses:
+        '201':
+          description: Usuario creado correctamente
+
+  /api/usuarios/{id}:
+    put:
+      summary: Actualizar usuario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Usuario actualizado
+    delete:
+      summary: Eliminar usuario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Usuario eliminado
+    patch:
+      summary: Cambiar estado de usuario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              activo: true
+      responses:
+        '200':
+          description: Estado actualizado
+
+  /api/perfiles:
+    get:
+      summary: Listar perfiles laborales
+      responses:
+        '200':
+          description: Lista de perfiles
+    post:
+      summary: Crear perfil laboral
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              titulo: "Electricista Clase D"
+              descripcion: "5 años experiencia"
+              experiencia: 5
+              certificaciones: ["SEC"]
+              habilidades: ["Cableado", "Mantención"]
+      responses:
+        '201':
+          description: Perfil creado correctamente
+
+  /api/perfiles/{id}:
+    put:
+      summary: Actualizar perfil laboral
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Perfil actualizado
+    delete:
+      summary: Eliminar perfil laboral
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Perfil eliminado
+
+  /api/empresas:
+    get:
+      summary: Listar empresas
+      responses:
+        '200':
+          description: Lista de empresas
+    post:
+      summary: Crear empresa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              empresa: "Empresa ABC"
+              rubro: "Tecnología"
+              correo: "contacto@empresaabc.com"
+      responses:
+        '201':
+          description: Empresa creada correctamente
+
+  /api/empresas/{id}:
+    put:
+      summary: Actualizar empresa
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Empresa actualizada
+    delete:
+      summary: Eliminar empresa
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Empresa eliminada
+
+  /api/postulaciones:
+    get:
+      summary: Listar postulaciones
+      responses:
+        '200':
+          description: Lista de postulaciones
+    post:
+      summary: Crear postulación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              empresa_id: 2
+              perfil_id: 4
+              estado: "interesado"
+      responses:
+        '201':
+          description: Postulación creada correctamente
+
+  /api/postulaciones/{id}:
+    put:
+      summary: Actualizar postulación
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Postulación actualizada
+    delete:
+      summary: Eliminar postulación
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Postulación eliminada
